@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>The Gathering — Kenya, Sorted</title>
+<meta name="description" content="A direct line to someone who plans your Kenya trip end to end — transport, stays, park permits, and the full itinerary, handled.">
+
+<!--
+  ============================================================
+  DRAFT SITE — EASY EDITS GUIDE
+  ============================================================
+  This is a first draft built with placeholders while a few
+  things are still being decided. Everything below is easy to
+  swap out — search for these markers:
+
+  1. BRAND NAME   — currently "The Gathering" (placeholder).
+                    Search/replace "The Gathering" site-wide.
+  2. COLORS       — all defined once in :root below. Change the
+                    hex values there and the whole site updates.
+  3. WHATSAPP     — search for "254704930228" and replace with
+                    the real number (no +, no spaces).
+  4. EMAIL        — search for "hello@yourdomain.com".
+  5. PHOTOS       — there are no photos yet; the hero and section
+                    art are built with CSS/SVG so there's nothing
+                    to break. Swap in real photos later by adding
+                    <img> tags where noted.
+  ============================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    color-scheme: light;
+    /* ---- COLOR TOKENS (edit here to rebrand the whole site) ---- */
+    --paper:      #EDE6D6; /* main background — aged paper / manila tag */
+    --paper-alt:  #E3D8C0; /* slightly deeper paper, for alternating sections */
+    --ink:        #241B14; /* primary text */
+    --ink-soft:   #675C4C; /* secondary text */
+    --amber:      #C17D22; /* accent — action, ink-stamp amber */
+    --amber-deep: #93600F; /* button surfaces (darker for contrast) */
+    --green:      #3F5C3E; /* accent — tags, secondary detail */
+    --indigo:     #202A3B; /* dusk footer background */
+    --stamp-red:  #A23E2D; /* accent — stamp / badge detail, used sparingly */
+    --line:       rgba(36,27,20,0.18);
+
+    --font-display: 'Newsreader', Georgia, serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --font-body: 'Manrope', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 22px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:focus-visible { outline: 3px solid var(--stamp-red); outline-offset: 2px; }
+  .btn-primary {
+    background: var(--amber-deep);
+    color: var(--paper);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 0 0 rgba(36,27,20,0.15); }
+  .btn-ghost {
+    background: transparent;
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+  /* ---------------- NAV ---------------- */
+  header.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(237,230,214,0.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--ink);
+  }
+  .logo-mark {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    border: 1.5px dashed var(--stamp-red);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-mark svg { width: 16px; height: 16px; }
+
+  nav.links { display: none; gap: 28px; align-items: center; }
+  nav.links a {
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+  nav.links a:hover { color: var(--ink); }
+
+  .nav-cta { display: none; }
+
+  .burger {
+    background: none; border: 1px solid var(--ink); border-radius: 3px;
+    width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .burger span, .burger span::before, .burger span::after {
+    display: block; width: 18px; height: 2px; background: var(--ink); position: relative;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+  .burger span::before, .burger span::after { content: ''; position: absolute; left: 0; }
+  .burger span::before { top: -6px; }
+  .burger span::after { top: 6px; }
+
+  #mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 24px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  #mobile-menu.open { display: flex; }
+  #mobile-menu a {
+    text-decoration: none; color: var(--ink); font-weight: 500;
+    padding: 10px 0; border-bottom: 1px solid var(--line);
+  }
+
+  @media (min-width: 860px) {
+    nav.links { display: flex; }
+    .nav-cta { display: inline-flex; }
+    .burger { display: none; }
+    #mobile-menu { display: none !important; }
+  }
+
+  /* ---------------- HERO ---------------- */
+  .hero {
+    padding: 64px 0 80px;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    gap: 48px;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .hero-grid { grid-template-columns: 1.05fr 0.95fr; gap: 40px; }
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5.2vw, 3.4rem);
+    line-height: 1.08;
+    margin: 14px 0 20px;
+    max-width: 14ch;
+  }
+  .hero p.lede {
+    font-size: 1.08rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin: 0 0 28px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  /* Boarding pass card — signature element */
+  .pass {
+    background: var(--paper-alt);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 24px 50px -20px rgba(36,27,20,0.35);
+    transform: rotate(1.4deg);
+    overflow: hidden;
+    font-family: var(--font-mono);
+  }
+  .pass-top {
+    padding: 20px 22px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 2px dashed var(--line);
+  }
+  .pass-title {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .pass-brand {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+  .pass-stamp {
+    width: 46px; height: 46px;
+    border: 1.5px dashed var(--stamp-red);
+    border-radius: 50%;
+    color: var(--stamp-red);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.55rem; text-align: center; line-height: 1.1;
+    transform: rotate(-8deg);
+    flex-shrink: 0;
+  }
+  .pass-fields {
+    padding: 18px 22px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 20px;
+  }
+  .pass-field .k { font-size: 0.62rem; letter-spacing: 0.1em; color: var(--ink-soft); text-transform: uppercase; }
+  .pass-field .v { font-size: 0.95rem; margin-top: 4px; font-weight: 600; }
+  .pass-field.full { grid-column: 1 / -1; }
+  .pass-stub {
+    border-top: 2px dashed var(--line);
+    padding: 16px 22px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .barcode { display: flex; gap: 2px; height: 30px; align-items: flex-end; }
+  .barcode span { display: block; width: 3px; background: var(--ink); }
+  .file-no { font-size: 0.65rem; color: var(--ink-soft); }
+
+  /* ---------------- TRUST CHIPS ---------------- */
+  .trust {
+    padding: 8px 0 72px;
+  }
+  .trust-grid {
+    display: grid;
+    gap: 18px;
+  }
+  @media (min-width: 760px) {
+    .trust-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .stamp-chip {
+    border: 1.5px dashed var(--line);
+    border-radius: 8px;
+    padding: 22px 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .stamp-chip .dot {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 1.5px solid var(--stamp-red);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--stamp-red); font-family: var(--font-mono); font-size: 0.7rem;
+  }
+  .stamp-chip p { margin: 0; font-size: 0.92rem; color: var(--ink-soft); }
+  .stamp-chip strong { display: block; color: var(--ink); font-size: 0.98rem; margin-bottom: 4px; }
+
+  /* ---------------- SECTION HEADER ---------------- */
+  .section-head { max-width: 60ch; margin-bottom: 40px; }
+  .section-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); margin-top: 10px; }
+  .section-head p { color: var(--ink-soft); margin-top: 12px; font-size: 1rem; }
+
+  section { padding: 72px 0; background: var(--paper); }
+  section.alt { background: var(--paper-alt); }
+
+  /* ---------------- SERVICES (luggage tags) ---------------- */
+  .tags-grid {
+    display: grid;
+    gap: 24px;
+  }
+  @media (min-width: 700px) {
+    .tags-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .tag-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 26px 24px 24px;
+    position: relative;
+  }
+  section.alt .tag-card { background: var(--paper-alt); border-color: rgba(36,27,20,0.22); }
+  .tag-card::before {
+    content: '';
+    position: absolute;
+    top: 22px; left: -1px;
+    width: 14px; height: 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+  section.alt .tag-card::before { background: var(--paper-alt); }
+  .tag-id {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--green);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .tag-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+  .tag-card p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+  /* ---------------- HOW IT WORKS ---------------- */
+  .steps {
+    display: grid;
+    gap: 28px;
+  }
+  @media (min-width: 760px) {
+    .steps { grid-template-columns: repeat(3, 1fr); }
+  }
+  .step .stamp-num {
+    width: 44px; height: 44px;
+    border: 1.5px dashed var(--green);
+    border-radius: 50%;
+    color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600;
+    transform: rotate(-4deg);
+    margin-bottom: 16px;
+  }
+  .step h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .step p { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+
+  /* ---------------- COMMON GROUND TEASER ---------------- */
+  .teaser {
+    padding: 44px 0;
+  }
+  .teaser-box {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 30px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--paper-alt);
+  }
+  .teaser-box .eyebrow { color: var(--green); }
+  .teaser-box h3 { font-size: 1.2rem; margin: 8px 0 6px; max-width: 32ch; }
+  .teaser-box p { margin: 0; color: var(--ink-soft); font-size: 0.92rem; max-width: 46ch; }
+
+  /* ---------------- CONTACT ---------------- */
+  .contact-box {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 14px;
+    padding: 56px 32px;
+    text-align: center;
+  }
+  .contact-box h2 { color: var(--paper); font-size: clamp(1.8rem, 4vw, 2.6rem); }
+  .contact-box p { color: rgba(237,230,214,0.75); max-width: 46ch; margin: 16px auto 30px; font-size: 1.02rem; }
+  .contact-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  .contact-box .btn-primary { background: var(--amber); color: var(--ink); }
+  .contact-box .btn-ghost { border-color: var(--paper); color: var(--paper); }
+  .contact-box .btn-ghost:hover { background: var(--paper); color: var(--ink); }
+  .contact-note { margin-top: 26px; font-size: 0.82rem; color: rgba(237,230,214,0.55); font-family: var(--font-mono); }
+
+  /* ---------------- FOOTER ---------------- */
+  footer {
+    background: var(--indigo);
+    color: rgba(237,230,214,0.85);
+    padding: 48px 0 28px;
+  }
+  .footer-top {
+    display: flex; flex-wrap: wrap; gap: 32px;
+    justify-content: space-between;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(237,230,214,0.15);
+  }
+  footer .logo { color: var(--paper); }
+  footer .logo-mark { border-color: var(--amber); }
+  .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .footer-links a { text-decoration: none; color: rgba(237,230,214,0.75); font-size: 0.92rem; }
+  .footer-links a:hover { color: var(--paper); }
+  .footer-bottom {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    justify-content: space-between;
+    padding-top: 22px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: rgba(237,230,214,0.5);
+  }
+  .footer-barcode { display: flex; gap: 2px; height: 18px; align-items: flex-end; opacity: 0.6; }
+  .footer-barcode span { display: block; width: 2px; background: var(--amber); }
+
+  /* reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body style="background-color:#EDE6D6; color:#241B14;">
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <circle cx="12" cy="12" r="3.2"/>
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>
+        </svg>
+      </span>
+      The Gathering
+    </a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="https://wa.me/254704930228?text=Hi!%20I%27d%20like%20help%20planning%20a%20trip%20to%20Kenya." target="_blank" rel="noopener">WhatsApp us</a>
+    <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span>
+    </button>
+  </div>
+  <div id="mobile-menu">
+    <a href="#services">Services</a>
+    <a href="#how">How it works</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/254704930228?text=Hi!%20I%27d%20like%20help%20planning%20a%20trip%20to%20Kenya." target="_blank" rel="noopener">WhatsApp us →</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Kenya travel logistics</span>
+        <h1 style="color:#241B14;">You bring the dates.<br>We handle Kenya.</h1>
+        <p class="lede" style="color:#675C4C;">Transport, stays, park permits, and a full day-by-day plan — arranged by someone who's actually driven these roads. One message on WhatsApp is where it starts.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/254704930228?text=Hi!%20I%27d%20like%20help%20planning%20a%20trip%20to%20Kenya." target="_blank" rel="noopener">Start on WhatsApp</a>
+          <a class="btn btn-ghost" href="#services">See what we handle</a>
+        </div>
+      </div>
+
+      <div class="pass reveal">
+        <div class="pass-top">
+          <div>
+            <div class="pass-title">Boarding Pass</div>
+            <div class="pass-brand">The Gathering</div>
+          </div>
+          <div class="pass-stamp">KE<br>TRIP</div>
+        </div>
+        <div class="pass-fields">
+          <div class="pass-field"><div class="k">Passenger</div><div class="v">You</div></div>
+          <div class="pass-field"><div class="k">Class</div><div class="v">Fully handled</div></div>
+          <div class="pass-field"><div class="k">From</div><div class="v">Wherever you are</div></div>
+          <div class="pass-field"><div class="k">To</div><div class="v">Kenya</div></div>
+          <div class="pass-field full"><div class="k">Gate</div><div class="v">WhatsApp — open now</div></div>
+        </div>
+        <div class="pass-stub">
+          <div class="barcode" aria-hidden="true">
+            <span style="height:24px"></span><span style="height:14px"></span><span style="height:28px"></span>
+            <span style="height:10px"></span><span style="height:22px"></span><span style="height:18px"></span>
+            <span style="height:26px"></span><span style="height:12px"></span><span style="height:20px"></span>
+            <span style="height:16px"></span><span style="height:24px"></span>
+          </div>
+          <div class="file-no">FILE NO. TG-2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div class="wrap trust-grid">
+      <div class="stamp-chip reveal">
+        <span class="dot" aria-hidden="true">①</span>
+        <p><strong>Local, on the ground</strong>Planned by someone who's actually driven these roads — not a call centre reading from a script.</p>
+      </div>
+      <div class="stamp-chip reveal">
+        <span class="dot" aria-hidden="true">②</span>
+        <p><strong>Direct line, always</strong>WhatsApp straight to your planner. No ticket queue, no "someone will get back to you."</p>
+      </div>
+      <div class="stamp-chip reveal">
+        <span class="dot" aria-hidden="true">③</span>
+        <p><strong>One quote, everything in it</strong>Transport, stays, and permits bundled up front — no surprise add-ons once you land.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What we handle</span>
+        <h2>Every piece of the trip, tagged and sorted.</h2>
+        <p>Four things reliably go wrong when planning a Kenya trip from afar. We handle all four before you land.</p>
+      </div>
+      <div class="tags-grid">
+        <div class="tag-card reveal">
+          <span class="tag-id">Tag 01 — Transport</span>
+          <h3>Getting around</h3>
+          <p>Road transfers and safari vehicles, with a driver-guide who knows the route and the wildlife.</p>
+        </div>
+        <div class="tag-card reveal">
+          <span class="tag-id">Tag 02 — Stays</span>
+          <h3>Where you sleep</h3>
+          <p>Hotels and lodges matched to your budget — from simple and comfortable to full luxury camp.</p>
+        </div>
+        <div class="tag-card reveal">
+          <span class="tag-id">Tag 03 — Park permits</span>
+          <h3>Getting through the gate</h3>
+          <p>Entry fees and permits sorted in advance, so nobody's waiting at the gate while paperwork catches up.</p>
+        </div>
+        <div class="tag-card reveal">
+          <span class="tag-id">Tag 04 — Full itinerary</span>
+          <h3>The day-by-day plan</h3>
+          <p>A clear schedule for the whole trip, so nobody's standing around wondering what happens next.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>Three messages, and it's handled.</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="stamp-num">01</div>
+          <h3>Tell us your dates</h3>
+          <p>Dates, headcount, rough budget, and what you actually want to see.</p>
+        </div>
+        <div class="step reveal">
+          <div class="stamp-num">02</div>
+          <h3>We build your route</h3>
+          <p>Transport, stays, and permits confirmed and locked in — you'll see it all before you agree to anything.</p>
+        </div>
+        <div class="step reveal">
+          <div class="stamp-num">03</div>
+          <h3>You just land</h3>
+          <p>We handle the ground from the moment you arrive until the moment you fly out.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap teaser">
+    <div class="teaser-box reveal">
+      <div>
+        <span class="eyebrow">Something's brewing</span>
+        <h3>Common Ground — a podcast, coming soon</h3>
+        <p>Conversations about Kenya, coffee, and the people who make both worth slowing down for.</p>
+      </div>
+    </div>
+  </div>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box reveal">
+        <h2>Ready when you are.</h2>
+        <p>Send your travel dates on WhatsApp and you'll hear back directly — no forms, no hold music.</p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="https://wa.me/254704930228?text=Hi!%20I%27d%20like%20help%20planning%20a%20trip%20to%20Kenya." target="_blank" rel="noopener">Message on WhatsApp</a>
+          <a class="btn btn-ghost" href="mailto:hello@yourdomain.com">Email instead</a>
+        </div>
+        <div class="contact-note">Based in Kenya · Planning trips for travelers from anywhere</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a href="#top" class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="3.2"/>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>
+            </svg>
+          </span>
+          The Gathering
+        </a>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#contact">Contact</a>
+        <a href="https://wa.me/254704930228" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> The Gathering — Kenya, sorted.</span>
+      <div class="footer-barcode" aria-hidden="true">
+        <span style="height:14px"></span><span style="height:8px"></span><span style="height:16px"></span>
+        <span style="height:6px"></span><span style="height:12px"></span><span style="height:10px"></span>
+        <span style="height:15px"></span><span style="height:7px"></span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const burger = document.getElementById('burgerBtn');
+  const menu = document.getElementById('mobile-menu');
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!prefersReduced && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
